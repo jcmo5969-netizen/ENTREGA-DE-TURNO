@@ -1,0 +1,83 @@
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 3000;
+  animation: slideInRight 0.3s ease;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.notification-info {
+  border-left: 4px solid #3498db;
+}
+
+.notification-success {
+  border-left: 4px solid #27ae60;
+}
+
+.notification-error {
+  border-left: 4px solid #e74c3c;
+}
+
+.notification-warning {
+  border-left: 4px solid #f39c12;
+}
+
+.notification-icon {
+  font-size: 1.2rem;
+  color: #3498db;
+}
+
+.notification-success .notification-icon {
+  color: #27ae60;
+}
+
+.notification-error .notification-icon {
+  color: #e74c3c;
+}
+
+.notification-warning .notification-icon {
+  color: #f39c12;
+}
+
+.notification-message {
+  flex: 1;
+  color: #333;
+  font-weight: 500;
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+
+.notification-close:hover {
+  color: #333;
+}
+
+

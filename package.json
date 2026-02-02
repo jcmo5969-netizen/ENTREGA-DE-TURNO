@@ -1,0 +1,21 @@
+{
+  "name": "gestion-camas-hospital-quilpue",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de camas y turnos - Hospital de Quilpué",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && nodemon index.js",
+    "client": "cd client && npm start",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": ["hospital", "camas", "turnos"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
+
+
