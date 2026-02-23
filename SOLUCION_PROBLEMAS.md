@@ -1,5 +1,22 @@
 # Solución a los Problemas Actuales
 
+## Problema: "client password must be a string" (backend no inicia)
+
+El servidor necesita un archivo `server/.env` con las variables de la base de datos. Si falta o `DB_PASSWORD` no está definido, puede aparecer este error.
+
+**Solución:**
+1. Copia `server/.env.example` a `server/.env` (o crea `server/.env`).
+2. En `server/.env` define al menos: `DB_PASSWORD=tu_contraseña_postgres` (si PostgreSQL tiene contraseña; si no, deja `DB_PASSWORD=` vacío).
+3. Asegúrate de que exista la base de datos: `CREATE DATABASE gestion_camas_quilpue;` en PostgreSQL.
+
+## Problema: "Something is already running on port 3000" (frontend)
+
+Otro proceso está usando el puerto 3000 (por ejemplo, otra instancia del cliente o otra app).
+
+**Solución:**
+- Cierra la otra aplicación que use el puerto 3000, o
+- Ejecuta el cliente en otro puerto: en la carpeta `client` crea un archivo `.env` con la línea `PORT=3001` y luego ejecuta `npm start`.
+
 ## Problema 1: Frontend - Módulo 'ajv/dist/compile/codegen' faltante
 
 **Solución:**

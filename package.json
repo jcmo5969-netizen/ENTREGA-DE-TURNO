@@ -5,9 +5,10 @@
   "main": "server/index.js",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "server": "cd server && nodemon index.js",
-    "client": "cd client && npm start",
-    "install-all": "npm install && cd server && npm install && cd ../client && npm install"
+    "server": "cd server && npx nodemon index.js",
+    "client": "cd client && npx react-scripts start",
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "reiniciar": "powershell -ExecutionPolicy Bypass -File liberar_puertos.ps1 && npm run dev"
   },
   "keywords": ["hospital", "camas", "turnos"],
   "author": "",

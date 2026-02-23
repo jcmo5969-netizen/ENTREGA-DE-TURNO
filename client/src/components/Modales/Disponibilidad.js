@@ -18,15 +18,14 @@ const Disponibilidad = () => {
     try {
       const response = await api.get('/api/camas/disponibilidad');
       const data = response.data.data || [];
-      
-      // Crear objeto con todos los servicios
+      // Orden fijo: MQ1, MQ2, MQ3, UCI, UTI, MATER, CMA, NEO, PEDIATRIA
       const disponibilidadMap = {};
       servicios.forEach(serv => {
         const item = data.find(d => d.servicio === serv);
         disponibilidadMap[serv] = item || { servicio: serv, disponible: 0, observaciones: '', notificar: false };
       });
-      
-      setDisponibilidad(Object.values(disponibilidadMap));
+      const ordered = servicios.map(serv => disponibilidadMap[serv]).filter(Boolean);
+      setDisponibilidad(ordered);
     } catch (error) {
       console.error('Error al cargar disponibilidad:', error);
     } finally {

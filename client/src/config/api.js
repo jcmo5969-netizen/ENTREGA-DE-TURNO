@@ -29,13 +29,16 @@ api.interceptors.request.use(
   }
 );
 
-// Interceptor para manejar errores
+// Interceptor para manejar errores (no redirigir si el 401 es por login fallido)
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      window.location.href = '/login';
+      const isLoginRequest = error.config?.url?.includes('/api/auth/login');
+      if (!isLoginRequest) {
+        localStorage.removeItem('token');
+        window.location.href = '/login';
+      }
     }
     return Promise.reject(error);
   }

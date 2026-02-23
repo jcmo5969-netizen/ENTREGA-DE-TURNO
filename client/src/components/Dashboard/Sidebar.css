@@ -109,6 +109,21 @@
   transform: scale(1.1);
 }
 
+.sidebar-item-excel {
+  margin-top: 1rem;
+  background: rgba(33, 115, 70, 0.2);
+  border: 1px solid rgba(33, 115, 70, 0.5);
+}
+
+.sidebar-item-excel:hover {
+  background: rgba(33, 115, 70, 0.35);
+}
+
+.sidebar-item-excel:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 @media (max-width: 768px) {
   .sidebar {
     transform: translateX(-100%);

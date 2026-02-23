@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
+import api from '../../config/api';
 import { 
   FaBed, FaUserMd, FaAmbulance, FaHospital, 
   FaBan, FaVirus, FaHeartbeat, FaBrain, 
-  FaBaby, FaStethoscope, FaInfoCircle, FaHistory 
+  FaBaby, FaStethoscope, FaInfoCircle, FaHistory,
+  FaFileExcel
 } from 'react-icons/fa';
 import './Sidebar.css';
 
@@ -23,6 +25,29 @@ const menuItems = [
 ];
 
 const Sidebar = ({ activeModal, setActiveModal }) => {
+  const [downloading, setDownloading] = useState(false);
+
+  const handleDownloadExcel = async () => {
+    setDownloading(true);
+    try {
+      const response = await api.get('/api/export/excel', { responseType: 'blob' });
+      const blob = new Blob([response.data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `gestion_camas_${new Date().toISOString().slice(0, 10)}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      a.remove();
+    } catch (error) {
+      console.error('Error al descargar Excel:', error);
+      alert('Error al descargar el archivo. Comprueba que hayas iniciado sesión.');
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -42,6 +67,15 @@ const Sidebar = ({ activeModal, setActiveModal }) => {
             </button>
           );
         })}
+        <button
+          type="button"
+          className="sidebar-item sidebar-item-excel"
+          onClick={handleDownloadExcel}
+          disabled={downloading}
+        >
+          <FaFileExcel className="sidebar-icon" />
+          <span>{downloading ? 'Descargando...' : 'Descargar Excel'}</span>
+        </button>
       </nav>
     </aside>
   );

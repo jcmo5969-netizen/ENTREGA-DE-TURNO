@@ -21,6 +21,27 @@ app.use('/api/turnos', require('./routes/turnos'));
 app.use('/api/camas', require('./routes/camas'));
 app.use('/api/pacientes', require('./routes/pacientes'));
 app.use('/api/evolucion', require('./routes/evolucion'));
+app.use('/api/export', require('./routes/export'));
+app.use('/api/entregar-turno', require('./routes/entregarTurno'));
+
+// Favicon: evitar 404 JSON que dispara OpaqueResponseBlocking
+app.get('/favicon.ico', (req, res) => {
+  res.status(204).end();
+});
+
+// Ruta raíz: avisar si abrieron el API por error (la app está en el frontend)
+app.get('/', (req, res) => {
+  res.type('html').status(200).send(`
+    <!DOCTYPE html>
+    <html><head><meta charset="utf-8"><title>API - Gestión de Camas</title></head>
+    <body style="font-family:sans-serif;padding:2rem;max-width:600px;">
+      <h1>API del backend</h1>
+      <p>Este es el servidor API (puerto ${process.env.PORT || 5000}).</p>
+      <p><strong>Para usar la aplicación</strong> abre el frontend: <a href="http://localhost:3000">http://localhost:3000</a></p>
+      <p>Si ves esto en el puerto 3000, inicia el frontend con: <code>cd client && npm start</code></p>
+    </body></html>
+  `);
+});
 
 // Health check
 app.get('/api/health', (req, res) => {

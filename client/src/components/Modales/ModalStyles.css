@@ -548,6 +548,87 @@
   animation: fadeIn 0.3s ease;
 }
 
+.entrega-turno-section {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  border: 1px solid #dee2e6;
+}
+
+.entrega-turno-section h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #2c3e50;
+}
+
+.entrega-turno-section p {
+  color: #495057;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.btn-entregar-turno {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #27ae60 0%, #219a52 100%);
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-entregar-turno:hover {
+  background: linear-gradient(135deg, #219a52 0%, #1e8449 100%);
+}
+
+.mensaje-exito-entrega {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.modal-confirmacion-entrega {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  max-width: 420px;
+  width: 90%;
+}
+
+.modal-confirmacion-entrega h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: #2c3e50;
+}
+
+.modal-confirmacion-entrega p {
+  color: #555;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.modal-confirmacion-botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.modal-confirmacion-botones .btn-primary:disabled,
+.modal-confirmacion-botones .btn-secondary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 .table-container {
   overflow-x: auto;
   margin: 1rem 0;

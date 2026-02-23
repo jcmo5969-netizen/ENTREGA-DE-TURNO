@@ -9,12 +9,15 @@ let pool;
 
 function getPool() {
   if (!pool) {
+    // pg ignora password vacío (''), hay que pasar un string no vacío para que no sea null
+    const pwd = process.env.DB_PASSWORD;
+    const password = (typeof pwd === 'string' && pwd.trim() !== '') ? pwd : ' ';
     pool = new Pool({
       host: process.env.DB_HOST || 'localhost',
-      port: process.env.DB_PORT || 5432,
+      port: parseInt(process.env.DB_PORT, 10) || 5432,
       database: process.env.DB_NAME || 'camas',
       user: process.env.DB_USER || 'postgres',
-      password: process.env.DB_PASSWORD,
+      password,
     });
   }
   return pool;
@@ -112,6 +115,32 @@ const init = async () => {
       } catch (migrationError) {
         console.warn('Advertencia al verificar tabla COVID:', migrationError.message);
       }
+
+      // Verificar y crear tabla historico_turno (entrega de turno)
+      try {
+        const checkHistorico = await pool.query(`
+          SELECT table_name FROM information_schema.tables
+          WHERE table_schema = 'public' AND table_name = 'historico_turno'
+        `);
+        if (checkHistorico.rows.length === 0) {
+          console.log('Creando tabla historico_turno...');
+          await pool.query(`
+            CREATE TABLE historico_turno (
+              id SERIAL PRIMARY KEY,
+              fecha_turno DATE NOT NULL,
+              fecha_entrega TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+              usuario_id INTEGER REFERENCES usuarios(id),
+              datos_json JSONB NOT NULL,
+              nombre_excel VARCHAR(255)
+            );
+            CREATE INDEX idx_historico_turno_fecha ON historico_turno(fecha_turno);
+            CREATE INDEX idx_historico_turno_entrega ON historico_turno(fecha_entrega);
+          `);
+          console.log('✓ Tabla historico_turno creada');
+        }
+      } catch (migrationError) {
+        console.warn('Advertencia al verificar tabla historico_turno:', migrationError.message);
+      }
     }
     
     // Create default admin user if not exists
@@ -126,7 +155,8 @@ const init = async () => {
       console.log('Usuario administrador creado (username: admin, password: admin123)');
     }
   } catch (error) {
-    console.error('Error al inicializar base de datos:', error);
+    console.error('Error al inicializar base de datos:', error.message);
+    console.error('Revisa que PostgreSQL esté corriendo y que server/.env tenga DB_PASSWORD (y DB_NAME si usas otro nombre).');
     throw error;
   }
 };

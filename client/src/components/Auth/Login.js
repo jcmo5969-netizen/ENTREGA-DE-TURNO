@@ -21,7 +21,7 @@ const Login = () => {
     if (result.success) {
       navigate('/');
     } else {
-      setError(result.message);
+      setError(result.message || 'No se pudo conectar con el servidor. ¿Está corriendo el backend en http://localhost:5000?');
     }
 
     setLoading(false);

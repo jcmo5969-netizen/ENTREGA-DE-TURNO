@@ -13,7 +13,7 @@ const config = {
   database: 'postgres' // Conectamos primero a postgres para crear la base
 };
 
-const DB_NAME = process.env.DB_NAME || 'camas1';
+const DB_NAME = process.env.DB_NAME || 'gestion_camas_quilpue';
 
 async function crearBaseDatos() {
   const client = new Client(config);
